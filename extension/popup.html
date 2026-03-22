@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Monitor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="9" stroke="#D97706" stroke-width="2"/>
+        <path d="M7 10.5L9.5 13L13.5 7.5" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="title">Claude Monitor</span>
+    </div>
+    <div class="status" id="status">
+      <span class="dot offline"></span>
+      <span class="status-text">Offline</span>
+    </div>
+  </div>
+
+  <div id="error-banner" class="error-banner hidden">
+    Server not running. Start with: <code>cd claude-monitor/server && npm start</code>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="system">System</button>
+    <button class="tab" data-tab="claude">Claude</button>
+    <button class="tab" data-tab="perf">Performance</button>
+  </div>
+
+  <!-- SYSTEM TAB -->
+  <div class="tab-content active" id="tab-system">
+    <div class="section">
+      <div class="section-title">CPU</div>
+      <div class="metric-row">
+        <span class="label" id="cpu-model">--</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Load</span>
+        <div class="bar-container">
+          <div class="bar" id="cpu-bar" style="width:0%"></div>
+        </div>
+        <span class="value" id="cpu-load">0%</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Temp</span>
+        <span class="value" id="cpu-temp">--</span>
+      </div>
+      <div class="core-grid" id="cpu-cores"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Memory</div>
+      <div class="metric-row">
+        <span class="label">RAM</span>
+        <div class="bar-container">
+          <div class="bar bar-blue" id="mem-bar" style="width:0%"></div>
+        </div>
+        <span class="value" id="mem-usage">0%</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Used / Total</span>
+        <span class="value" id="mem-detail">-- / --</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Swap</span>
+        <span class="value" id="mem-swap">--</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">GPU</div>
+      <div id="gpu-info">
+        <span class="muted">No data</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Disk</div>
+      <div id="disk-info">
+        <span class="muted">No data</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Network</div>
+      <div id="net-info">
+        <span class="muted">No data</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Battery</div>
+      <div id="battery-info">
+        <span class="muted">No battery</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Top Processes</div>
+      <div id="processes-info">
+        <span class="muted">No data</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLAUDE TAB -->
+  <div class="tab-content" id="tab-claude">
+    <div class="section">
+      <div class="section-title">Installation</div>
+      <div class="metric-row">
+        <span class="label">Status</span>
+        <span class="value" id="claude-installed">--</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Version</span>
+        <span class="value" id="claude-version">--</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Today's Usage</div>
+      <div class="metric-row">
+        <span class="label">Messages</span>
+        <span class="value big" id="claude-messages">0</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Tokens (est.)</span>
+        <span class="value" id="claude-tokens">0</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Sessions total</span>
+        <span class="value" id="claude-sessions">0</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Plan</div>
+      <div class="metric-row">
+        <span class="label">Type</span>
+        <span class="value" id="claude-plan">--</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Model</span>
+        <span class="value" id="claude-model">--</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Config</div>
+      <div id="claude-config">
+        <span class="muted">No data</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Recent Projects</div>
+      <div id="claude-projects">
+        <span class="muted">No data</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERFORMANCE TAB -->
+  <div class="tab-content" id="tab-perf">
+    <div class="section">
+      <div class="section-title">System Overview</div>
+      <div class="metric-row">
+        <span class="label">OS</span>
+        <span class="value" id="perf-os">--</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Uptime</span>
+        <span class="value" id="perf-uptime">--</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Hostname</span>
+        <span class="value" id="perf-hostname">--</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Real-time Throughput</div>
+      <div class="metric-row">
+        <span class="label">Disk Read</span>
+        <span class="value" id="perf-disk-read">--</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Disk Write</span>
+        <span class="value" id="perf-disk-write">--</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Net RX</span>
+        <span class="value" id="perf-net-rx">--</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Net TX</span>
+        <span class="value" id="perf-net-tx">--</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">CPU History</div>
+      <canvas id="cpu-chart" width="340" height="80"></canvas>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Memory History</div>
+      <canvas id="mem-chart" width="340" height="80"></canvas>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Auto-refresh: <strong>2s</strong></span>
+    <span id="last-update">--</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

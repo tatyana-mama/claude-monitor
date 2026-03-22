@@ -1,0 +1,257 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  max-height: 580px;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  background: #0f0f0f;
+  color: #e0e0e0;
+}
+
+body::-webkit-scrollbar {
+  width: 4px;
+}
+body::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+body::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.dot.online { background: #22c55e; box-shadow: 0 0 6px #22c55e88; }
+.dot.offline { background: #ef4444; }
+
+.error-banner {
+  background: #7f1d1d;
+  color: #fca5a5;
+  padding: 8px 14px;
+  font-size: 11px;
+  border-bottom: 1px solid #991b1b;
+}
+.error-banner code {
+  background: #450a0a;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+.hidden { display: none; }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+  position: sticky;
+  top: 39px;
+  z-index: 10;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+.tab:hover { color: #ccc; }
+.tab.active {
+  color: #D97706;
+  border-bottom-color: #D97706;
+}
+
+.tab-content {
+  display: none;
+  padding: 6px 0;
+}
+.tab-content.active { display: block; }
+
+/* Sections */
+.section {
+  padding: 8px 14px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #D97706;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 0;
+  gap: 8px;
+}
+
+.label {
+  color: #999;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.value {
+  color: #fff;
+  font-weight: 600;
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
+}
+.value.big {
+  font-size: 18px;
+  color: #D97706;
+}
+
+.muted { color: #555; font-size: 11px; }
+
+/* Progress bars */
+.bar-container {
+  flex: 1;
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+  transition: width 0.5s ease;
+}
+.bar-blue {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+}
+.bar-orange {
+  background: linear-gradient(90deg, #D97706, #f59e0b);
+}
+
+/* Core grid */
+.core-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+  gap: 3px;
+  margin-top: 4px;
+}
+.core-cell {
+  height: 14px;
+  border-radius: 2px;
+  background: #2a2a2a;
+  position: relative;
+  overflow: hidden;
+}
+.core-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: height 0.5s;
+}
+
+/* Project list */
+.project-item {
+  padding: 4px 0;
+  border-bottom: 1px solid #1a1a1a;
+  font-size: 11px;
+}
+.project-path {
+  color: #D97706;
+  font-family: monospace;
+  font-size: 10px;
+}
+.project-date {
+  color: #555;
+  font-size: 10px;
+}
+
+/* Process table */
+.proc-row {
+  display: grid;
+  grid-template-columns: 1fr 50px 50px;
+  padding: 2px 0;
+  font-size: 10px;
+  gap: 4px;
+}
+.proc-row.header {
+  color: #666;
+  font-weight: 600;
+  border-bottom: 1px solid #222;
+  margin-bottom: 2px;
+}
+.proc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Charts */
+canvas {
+  width: 100%;
+  height: 80px;
+  display: block;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 14px;
+  font-size: 10px;
+  color: #555;
+  background: #1a1a1a;
+  border-top: 1px solid #2a2a2a;
+  position: sticky;
+  bottom: 0;
+}
